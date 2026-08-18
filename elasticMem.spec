@@ -8,6 +8,8 @@ Source0:    %{name}-%{version}.tar.gz
 
 %global debug_package %{nil}
 
+%global _unitdir /usr/lib/systemd/system
+
 Requires:      numactl-libs systemd
 
 %description
