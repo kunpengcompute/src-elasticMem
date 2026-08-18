@@ -31,11 +31,22 @@ install -D -m 0640 config/elasticMem.ini            %{buildroot}%{_sysconfdir}/e
 install -D -m 0644 config/elasticMem.logrotate      %{buildroot}%{_sysconfdir}/logrotate.d/elasticMem
 mkdir -p %{buildroot}%{_localstatedir}/log/elasticMem
 
-%preun
-%systemd_preun elasticMem.service
+#%preun
+#%systemd_preun elasticMem.service
+
+#%post
+#%systemd_post elasticMem.service
 
 %post
-%systemd_post elasticMem.service
+systemctl daemon-reload >/dev/null 2>&1 || :
+
+%preun
+if [ $1 -eq 0 ]; then
+    systemctl stop elasticMem.service >/dev/null 2>&1 || :
+fi
+
+%postun
+systemctl daemon-reload >/dev/null 2>&1 || :
 
 %files
 %license LICENSE
